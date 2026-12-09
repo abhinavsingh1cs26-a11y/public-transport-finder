@@ -1,4 +1,3 @@
-import { DEFAULT_USER_ID } from '../data/seedData.ts';
 import type {
   AiHelperResponse,
   GeminiFlowResponse,
@@ -11,6 +10,8 @@ import type {
   Stop,
   WeekdayFilter,
 } from '../types/transport.ts';
+
+const DEFAULT_USER_ID = 'commuter_01';
 
 export class ApiClientError extends Error {
   status: number;
