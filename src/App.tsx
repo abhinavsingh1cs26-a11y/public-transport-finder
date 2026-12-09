@@ -1,7 +1,6 @@
 import { AlertCircle, X } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Navbar } from './components/Navbar.tsx';
-import { DEFAULT_USER_ID } from './data/seedData.ts';
 import { PlanJourneyPage } from './pages/PlanJourneyPage.tsx';
 import { RouteDetailsPage } from './pages/RouteDetailsPage.tsx';
 import { RouteDirectoryPage } from './pages/RouteDirectoryPage.tsx';
@@ -79,7 +78,7 @@ export default function App() {
     setFavouritesLoading(true);
     setFavouritesError(null);
     try {
-      const data = await transportService.getFavourites(DEFAULT_USER_ID);
+      const data = await transportService.getFavourites();
       setFavouriteRouteIds(data.routeIds);
       setSavedRoutes(data.routes);
     } catch (err) {
@@ -94,7 +93,7 @@ export default function App() {
   const loadSavedOsmRoutes = useCallback(async () => {
     setSavedOsmLoading(true);
     try {
-      const data = await transportService.getSavedOsmRoutes(DEFAULT_USER_ID);
+      const data = await transportService.getSavedOsmRoutes();
       setSavedOsmRoutes(data.savedRoutes);
     } catch (err) {
       setActionError(
@@ -120,7 +119,7 @@ export default function App() {
     setTogglingRouteId(routeId);
     setActionError(null);
     try {
-      const updated = await transportService.toggleFavourite(routeId, DEFAULT_USER_ID);
+      const updated = await transportService.toggleFavourite(routeId);
       setFavouriteRouteIds(updated.routeIds);
       setSavedRoutes(updated.routes);
     } catch (err) {
@@ -138,7 +137,7 @@ export default function App() {
     setSavingOsmRoute(true);
     setActionError(null);
     try {
-      const result = await transportService.saveOsmRoute(plan, DEFAULT_USER_ID);
+      const result = await transportService.saveOsmRoute(plan);
       setSavedOsmRoutes(result.savedRoutes);
     } catch (err) {
       setActionError(
@@ -155,7 +154,7 @@ export default function App() {
     setDeletingOsmRouteId(id);
     setActionError(null);
     try {
-      const result = await transportService.deleteSavedOsmRoute(id, DEFAULT_USER_ID);
+      const result = await transportService.deleteSavedOsmRoute(id);
       setSavedOsmRoutes(result.savedRoutes);
     } catch (err) {
       setActionError(
