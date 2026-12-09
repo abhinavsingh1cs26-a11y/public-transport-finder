@@ -1,0 +1,6 @@
+{
+  "name": "Public Transport Helper",
+  "description": "Curated local route directory, stop-to-stop journey planner, and static transit schedules for new campus commuters and visitors.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
